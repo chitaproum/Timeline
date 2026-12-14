@@ -4,13 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CUBC Architect and ID Design - Milestones & Gantt Chart</title>
+<style id="dynamicPageStyle">
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+</style>
 <style>
   :root {
     --primary: #1e3a8a;
     --primary-light: #3b82f6;
     --accent: #f59e0b;
     --accent-light: #fef3c7;
-    --bg: #f8fafc;
+    --bg: #f1f5f9;
     --card-bg: #ffffff;
     --text: #0f172a;
     --text-muted: #64748b;
@@ -30,14 +36,14 @@
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.5;
-    padding: 24px;
+    padding: 20px;
   }
 
   .toolbar {
-    max-width: 1200px;
-    margin: 0 auto 20px auto;
+    max-width: 1480px;
+    margin: 0 auto 18px auto;
     background: var(--card-bg);
-    padding: 14px 20px;
+    padding: 12px 18px;
     border-radius: 10px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     display: flex;
@@ -49,7 +55,7 @@
   }
 
   .toolbar-info {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: var(--text-muted);
     display: flex;
     align-items: center;
@@ -58,17 +64,52 @@
 
   .toolbar-actions {
     display: flex;
-    gap: 10px;
+    align-items: center;
+    gap: 8px;
     flex-wrap: wrap;
   }
 
+  .paper-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .paper-controls select {
+    padding: 4px 6px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+  }
+
+  .paper-controls label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    margin-left: 4px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
   button {
-    padding: 8px 14px;
+    padding: 7px 13px;
     border-radius: 6px;
     border: 1px solid var(--border);
     background: #fff;
     color: var(--text);
-    font-size: 0.85rem;
+    font-size: 0.83rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -111,20 +152,59 @@
     background: #d1fae5;
   }
 
+  /* Sheet Container & Paper Size Preview Modes */
+  .sheet-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
   .container {
+    width: 100%;
     max-width: 1200px;
-    margin: 0 auto;
     background: var(--card-bg);
-    padding: 36px 40px;
+    padding: 32px 36px;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
     border: 1px solid var(--border);
+    transition: max-width 0.25s ease, padding 0.25s ease, min-height 0.25s ease;
+  }
+
+  /* Paper Preview Frame Dimensions (96 DPI equivalent) */
+  .container.paper-preview {
+    border-radius: 4px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+    border: 1px solid #cbd5e1;
+  }
+
+  .container.paper-preview.size-A4.orient-landscape {
+    max-width: 1123px; /* 297mm */
+    min-height: 794px; /* 210mm */
+    padding: 24px 28px;
+  }
+
+  .container.paper-preview.size-A4.orient-portrait {
+    max-width: 794px; /* 210mm */
+    min-height: 1123px; /* 297mm */
+    padding: 24px 24px;
+  }
+
+  .container.paper-preview.size-A3.orient-landscape {
+    max-width: 1587px; /* 420mm */
+    min-height: 1123px; /* 297mm */
+    padding: 28px 34px;
+  }
+
+  .container.paper-preview.size-A3.orient-portrait {
+    max-width: 1123px; /* 297mm */
+    min-height: 1587px; /* 420mm */
+    padding: 28px 30px;
   }
 
   header {
     border-bottom: 2px solid var(--primary);
-    padding-bottom: 16px;
-    margin-bottom: 28px;
+    padding-bottom: 14px;
+    margin-bottom: 24px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -133,25 +213,42 @@
   }
 
   header h1 {
-    font-size: 1.75rem;
+    font-size: 1.65rem;
     color: var(--primary);
     font-weight: 700;
   }
 
   header .subtitle {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     color: var(--text-muted);
-    margin-top: 4px;
+    margin-top: 3px;
+  }
+
+  .header-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   .meta-badge {
     background: #eff6ff;
     color: var(--primary);
-    padding: 6px 12px;
+    padding: 5px 11px;
     border-radius: 6px;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
     border: 1px solid #bfdbfe;
+  }
+
+  .paper-badge {
+    background: #f8fafc;
+    color: var(--text-muted);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
   }
 
   [contenteditable="true"]:hover {
@@ -167,13 +264,13 @@
   }
 
   section {
-    margin-bottom: 32px;
+    margin-bottom: 26px;
   }
 
   h2 {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     color: var(--text);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -182,8 +279,12 @@
   /* Milestones Grid */
   .milestones-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+
+  .container.paper-preview.size-A4.orient-portrait .milestones-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .milestone-card {
@@ -191,28 +292,28 @@
     border: 1px solid var(--border);
     border-left: 4px solid var(--primary);
     border-radius: 8px;
-    padding: 14px 16px;
+    padding: 12px 14px;
     position: relative;
   }
 
   .milestone-card .m-date {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
     text-transform: uppercase;
     color: var(--primary-light);
     letter-spacing: 0.03em;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
 
   .milestone-card .m-title {
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 0.95rem;
     color: var(--text);
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
 
   .milestone-card .m-desc {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     color: var(--text-muted);
   }
 
@@ -220,7 +321,7 @@
   .gantt-controls {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
     flex-wrap: wrap;
   }
 
@@ -233,11 +334,11 @@
   }
 
   .view-btn {
-    padding: 5px 12px;
+    padding: 4px 11px;
     border: none;
     background: transparent;
     color: var(--text-muted);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
     border-radius: 5px;
     cursor: pointer;
@@ -257,8 +358,8 @@
 
   .legend {
     display: flex;
-    gap: 16px;
-    font-size: 0.85rem;
+    gap: 14px;
+    font-size: 0.82rem;
     align-items: center;
   }
 
@@ -269,8 +370,8 @@
   }
 
   .swatch {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
     border-radius: 3px;
     display: inline-block;
   }
@@ -288,13 +389,13 @@
 
   table {
     border-collapse: collapse;
-    font-size: 0.85rem;
+    font-size: 0.83rem;
     width: max-content;
     min-width: 100%;
   }
 
   th, td {
-    padding: 10px 8px;
+    padding: 9px 7px;
     border-bottom: 1px solid var(--border);
     text-align: left;
   }
@@ -312,50 +413,61 @@
     left: 0;
     z-index: 3;
     background: inherit;
-    width: 36px;
-    min-width: 36px;
-    max-width: 36px;
+    width: 32px;
+    min-width: 32px;
+    max-width: 32px;
   }
 
   .sticky-col-2 {
     position: sticky;
-    left: 36px;
+    left: 32px;
     z-index: 3;
     background: inherit;
-    width: 240px;
-    min-width: 240px;
-    max-width: 240px;
+    width: 215px;
+    min-width: 215px;
+    max-width: 215px;
   }
 
   .sticky-col-3 {
     position: sticky;
-    left: 276px;
+    left: 247px;
     z-index: 3;
     background: inherit;
-    width: 88px;
-    min-width: 88px;
-    max-width: 88px;
+    width: 80px;
+    min-width: 80px;
+    max-width: 80px;
   }
 
   .sticky-col-4 {
     position: sticky;
-    left: 364px;
+    left: 327px;
     z-index: 3;
     background: inherit;
-    width: 112px;
-    min-width: 112px;
-    max-width: 112px;
+    width: 104px;
+    min-width: 104px;
+    max-width: 104px;
   }
 
   .sticky-col-5 {
     position: sticky;
-    left: 476px;
+    left: 431px;
     z-index: 3;
     background: inherit;
-    width: 112px;
-    min-width: 112px;
-    max-width: 112px;
+    width: 104px;
+    min-width: 104px;
+    max-width: 104px;
+  }
+
+  .sticky-col-6 {
+    position: sticky;
+    left: 535px;
+    z-index: 3;
+    background: inherit;
+    width: 70px;
+    min-width: 70px;
+    max-width: 70px;
     box-shadow: 2px 0 5px -2px rgba(0, 0, 0, 0.08);
+    text-align: center;
   }
 
   thead th[class*="sticky-col-"] {
@@ -371,16 +483,31 @@
     background: #ffffff;
   }
 
+  .dur-badge {
+    display: inline-block;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: #f1f5f9;
+    color: var(--text-muted);
+  }
+
+  .dur-badge.dur-client {
+    background: #fffbeb;
+    color: #b45309;
+  }
+
   th.time-col {
     text-align: center;
     border-left: 1px solid var(--border);
-    font-size: 0.75rem;
-    padding: 6px 4px;
+    font-size: 0.74rem;
+    padding: 6px 3px;
   }
 
   th.time-col .sub-label {
     display: block;
-    font-size: 0.65rem;
+    font-size: 0.64rem;
     font-weight: 500;
     color: var(--text-muted);
     margin-top: 1px;
@@ -395,18 +522,18 @@
     padding: 0;
     border-left: 1px solid #f1f5f9;
     position: relative;
-    height: 38px;
+    height: 36px;
   }
 
   .gantt-timeline-container {
     position: relative;
-    height: 22px;
+    height: 20px;
     width: 100%;
   }
 
   .gantt-bar {
     position: absolute;
-    height: 18px;
+    height: 16px;
     top: 2px;
     border-radius: 4px;
     min-width: 4px;
@@ -423,10 +550,10 @@
   }
 
   .owner-select {
-    padding: 3px 6px;
+    padding: 3px 4px;
     border-radius: 4px;
     border: 1px solid var(--border);
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     font-weight: 600;
     cursor: pointer;
   }
@@ -447,12 +574,12 @@
     border: 1px solid transparent;
     background: transparent;
     font-family: inherit;
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     color: var(--text);
-    padding: 2px 2px;
+    padding: 2px 1px;
     border-radius: 4px;
     cursor: pointer;
-    width: 104px;
+    width: 96px;
   }
 
   input[type="date"]:hover, input[type="date"]:focus {
@@ -466,7 +593,7 @@
     border: none;
     color: #ef4444;
     padding: 4px 6px;
-    font-size: 1rem;
+    font-size: 0.95rem;
     cursor: pointer;
     opacity: 0.6;
   }
@@ -480,26 +607,21 @@
     background: #f8fafc;
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 16px 20px;
-    font-size: 0.9rem;
+    padding: 14px 18px;
+    font-size: 0.86rem;
   }
 
   .notes-box ul {
     margin-left: 20px;
-    margin-top: 8px;
+    margin-top: 6px;
   }
 
   .notes-box li {
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
 
   /* Print / Export PDF Styles */
   @media print {
-    @page {
-      size: A4 landscape;
-      margin: 12mm;
-    }
-
     body {
       background: #fff !important;
       padding: 0 !important;
@@ -511,12 +633,17 @@
       display: none !important;
     }
 
+    .sheet-wrapper {
+      display: block !important;
+    }
+
     .container {
       box-shadow: none !important;
       border: none !important;
       padding: 0 !important;
       max-width: 100% !important;
       width: 100% !important;
+      min-height: auto !important;
     }
 
     .table-wrapper {
@@ -525,18 +652,33 @@
     }
 
     table {
+      width: 100% !important;
       min-width: 100% !important;
-      font-size: 0.78rem !important;
+      font-size: 0.72rem !important;
+    }
+
+    th, td {
+      padding: 6px 4px !important;
     }
 
     [class*="sticky-col-"] {
       position: static !important;
       box-shadow: none !important;
+      width: auto !important;
+      min-width: auto !important;
+      max-width: none !important;
+    }
+
+    td.gantt-cell {
+      width: auto !important;
+      min-width: auto !important;
     }
 
     input[type="date"] {
       border: none !important;
       padding: 0 !important;
+      width: auto !important;
+      font-size: 0.72rem !important;
     }
 
     input[type="date"]::-webkit-calendar-picker-indicator {
@@ -548,93 +690,132 @@
       appearance: none;
       -webkit-appearance: none;
       border: none !important;
-      padding: 2px 6px !important;
+      padding: 2px 5px !important;
+      font-size: 0.72rem !important;
     }
 
     .milestone-card, .notes-box {
       break-inside: avoid;
     }
+
+    /* Compact adjustments for A4 Portrait */
+    body.print-A4-portrait table {
+      font-size: 0.64rem !important;
+    }
+
+    body.print-A4-portrait th,
+    body.print-A4-portrait td {
+      padding: 5px 3px !important;
+    }
+
+    body.print-A4-portrait .milestones-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 10px !important;
+    }
   }
 </style>
 </head>
-<body>
+<body class="print-A4-landscape">
 
 <div class="toolbar no-print">
   <div class="toolbar-info">
-    <span>✏️ <strong>Interactive Mode:</strong> Edit text, dates, or owners directly. Switch between Day, Week, or Month views.</span>
+    <span>✏️ <strong>Edit & Layout:</strong> Click text/dates to edit. Choose paper size & orientation for preview and PDF export.</span>
   </div>
   <div class="toolbar-actions">
+    <div class="paper-controls" title="Configure Paper Size & Orientation">
+      <span>📄 Paper:</span>
+      <select id="paperSizeSelect" onchange="updatePaperSettings()" aria-label="Paper Size">
+        <option value="A4">A4</option>
+        <option value="A3">A3</option>
+      </select>
+      <select id="paperOrientSelect" onchange="updatePaperSettings()" aria-label="Page Orientation">
+        <option value="landscape">Landscape</option>
+        <option value="portrait">Portrait</option>
+      </select>
+      <label>
+        <input type="checkbox" id="paperPreviewToggle" checked onchange="updatePaperSettings()">
+        Page Frame
+      </label>
+    </div>
+
     <button class="btn-add" onclick="addTaskRow()">+ Add Task</button>
-    <button onclick="resetData()">↺ Reset Default</button>
-    <button class="btn-download" onclick="downloadUpdatedHTML()">💾 Download Updated HTML</button>
-    <button class="btn-primary" onclick="window.print()">🖨️ Export / Save as PDF</button>
+    <button onclick="resetData()">↺ Reset</button>
+    <button class="btn-download" onclick="downloadUpdatedHTML()">💾 Download HTML</button>
+    <button class="btn-primary" onclick="window.print()">🖨️ Export PDF</button>
   </div>
 </div>
 
-<div class="container">
-  <header>
-    <div>
-      <h1 contenteditable="true" id="docTitle" oninput="saveHeaderMeta()">CUBC Architect and ID Design</h1>
-      <div class="subtitle" contenteditable="true" id="docSubtitle" oninput="saveHeaderMeta()">Project Milestones & Master Schedule (Dec 2026 – Aug 2027)</div>
-    </div>
-    <div class="meta-badge" contenteditable="true" id="docStatus" oninput="saveHeaderMeta()">Status: Updated Baseline</div>
-  </header>
+<div class="sheet-wrapper">
+  <div class="container paper-preview size-A4 orient-landscape" id="sheetContainer">
+    <header>
+      <div>
+        <h1 contenteditable="true" id="docTitle" oninput="saveHeaderMeta()">CUBC Architect and ID Design</h1>
+        <div class="subtitle" contenteditable="true" id="docSubtitle" oninput="saveHeaderMeta()">Project Milestones & Master Schedule (Dec 2026 – Aug 2027)</div>
+      </div>
+      <div class="header-badges">
+        <div class="paper-badge no-print" id="paperInfoBadge">Layout: A4 Landscape</div>
+        <div class="meta-badge" contenteditable="true" id="docStatus" oninput="saveHeaderMeta()">Status: Revised Schedule (12 Tasks)</div>
+      </div>
+    </header>
 
-  <section>
-    <h2>
-      <span contenteditable="true" id="milestonesHeading" oninput="saveHeaderMeta()">Key Project Milestones</span>
-      <button class="btn-add no-print" style="font-size: 0.78rem; padding: 4px 10px;" onclick="addMilestone()">+ Add Milestone</button>
-    </h2>
-    <div class="milestones-grid" id="milestonesGrid">
-      <!-- Populated by JS -->
-    </div>
-  </section>
+    <section>
+      <h2>
+        <span contenteditable="true" id="milestonesHeading" oninput="saveHeaderMeta()">Key Project Milestones</span>
+        <button class="btn-add no-print" style="font-size: 0.76rem; padding: 3px 9px;" onclick="addMilestone()">+ Add Milestone</button>
+      </h2>
+      <div class="milestones-grid" id="milestonesGrid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
 
-  <section>
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
-      <h2 style="margin-bottom: 0;" contenteditable="true" id="ganttHeading" oninput="saveHeaderMeta()">Master Timeline & Gantt Chart</h2>
-      <div class="gantt-controls">
-        <div class="view-switcher no-print" role="group" aria-label="Timeline View Mode">
-          <button class="view-btn" id="btnViewDay" onclick="setViewMode('day')">Day</button>
-          <button class="view-btn" id="btnViewWeek" onclick="setViewMode('week')">Week</button>
-          <button class="view-btn active" id="btnViewMonth" onclick="setViewMode('month')">Month</button>
-        </div>
-        <div class="legend">
-          <div class="legend-item"><span class="swatch swatch-smcd"></span> <span>SMCD Execution</span></div>
-          <div class="legend-item"><span class="swatch swatch-client"></span> <span>Client Review</span></div>
+    <section>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+        <h2 style="margin-bottom: 0;" contenteditable="true" id="ganttHeading" oninput="saveHeaderMeta()">Master Timeline & Gantt Chart</h2>
+        <div class="gantt-controls">
+          <div class="view-switcher no-print" role="group" aria-label="Timeline View Mode">
+            <button class="view-btn" id="btnViewDay" onclick="setViewMode('day')">Day</button>
+            <button class="view-btn" id="btnViewWeek" onclick="setViewMode('week')">Week</button>
+            <button class="view-btn active" id="btnViewMonth" onclick="setViewMode('month')">Month</button>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><span class="swatch swatch-smcd"></span> <span>SMCD Execution</span></div>
+            <div class="legend-item"><span class="swatch swatch-client"></span> <span>Client Review</span></div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="table-wrapper">
-      <table id="ganttTable">
-        <thead>
-          <tr id="tableHeaderRow">
-            <th class="sticky-col-1" style="text-align: center;">#</th>
-            <th class="sticky-col-2">Phase / Task Description</th>
-            <th class="sticky-col-3">Owner</th>
-            <th class="sticky-col-4">Start Date</th>
-            <th class="sticky-col-5">End Date</th>
-            <!-- Dynamic Time Columns injected here -->
-            <th class="no-print" style="width: 36px; min-width: 36px;"></th>
-          </tr>
-        </thead>
-        <tbody id="ganttBody">
-          <!-- Rows populated by JS -->
-        </tbody>
-      </table>
-    </div>
-  </section>
+      <div class="table-wrapper">
+        <table id="ganttTable">
+          <thead>
+            <tr id="tableHeaderRow">
+              <th class="sticky-col-1" style="text-align: center;">#</th>
+              <th class="sticky-col-2">Phase / Task Description</th>
+              <th class="sticky-col-3">Owner</th>
+              <th class="sticky-col-4">Start Date</th>
+              <th class="sticky-col-5">End Date</th>
+              <th class="sticky-col-6" style="text-align: center;">Duration</th>
+              <!-- Dynamic Time Columns injected here -->
+              <th class="no-print" style="width: 34px; min-width: 34px;"></th>
+            </tr>
+          </thead>
+          <tbody id="ganttBody">
+            <!-- Rows populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <section>
-    <div class="notes-box">
-      <strong contenteditable="true" id="notesHeading" oninput="saveHeaderMeta()">Schedule Notes & Key Updates:</strong>
-      <ul contenteditable="true" id="notesList" oninput="saveHeaderMeta()">
-        <li><strong>Continuous Workflow:</strong> Task 8 (ID Design 100%) starts immediately on February 22, 2027, following the 75% Client Review completion on February 19, 2027.</li>
-        <li><strong>Accelerated Delivery:</strong> ID Design 100% completes on March 12, 2027, pulling final ID Shop Drawing completion forward to August 20, 2027.</li>
-      </ul>
-    </div>
-  </section>
+    <section style="margin-bottom: 0;">
+      <div class="notes-box">
+        <strong contenteditable="true" id="notesHeading" oninput="saveHeaderMeta()">Schedule Notes & Key Updates:</strong>
+        <ul contenteditable="true" id="notesList" oninput="saveHeaderMeta()">
+          <li><strong>Architect Layout Sequence (Tasks 1–5):</strong> Begins with Client's final comment (Dec 14–18, 2026), followed by two SMCD layout revisions and Client sign-off ending January 22, 2027.</li>
+          <li><strong>Overlapping ID 3D Modelling & Rendering (Tasks 6–11):</strong> Rev.1 starts January 18, 2027 (overlapping the final week of Architect Layout review) and progresses through 3 revision and client review rounds until April 3, 2027.</li>
+          <li><strong>ID Shop Drawing (Task 12):</strong> Starts March 22, 2027 (overlapping ID 3D Rev.3 & Final Review) and completes August 20, 2027.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
 </div>
 
 <script id="appDataScript">
@@ -642,40 +823,44 @@
   const defaultMeta = {
     docTitle: "CUBC Architect and ID Design",
     docSubtitle: "Project Milestones & Master Schedule (Dec 2026 – Aug 2027)",
-    docStatus: "Status: Updated Baseline",
+    docStatus: "Status: Revised Schedule (12 Tasks)",
     milestonesHeading: "Key Project Milestones",
     ganttHeading: "Master Timeline & Gantt Chart",
     notesHeading: "Schedule Notes & Key Updates:",
-    notesListHTML: `<li><strong>Continuous Workflow:</strong> Task 8 (ID Design 100%) starts immediately on February 22, 2027, following the 75% Client Review completion on February 19, 2027.</li><li><strong>Accelerated Delivery:</strong> ID Design 100% completes on March 12, 2027, pulling final ID Shop Drawing completion forward to August 20, 2027.</li>`
+    notesListHTML: `<li><strong>Architect Layout Sequence (Tasks 1–5):</strong> Begins with Client's final comment (Dec 14–18, 2026), followed by two SMCD layout revisions and Client sign-off ending January 22, 2027.</li><li><strong>Overlapping ID 3D Modelling & Rendering (Tasks 6–11):</strong> Rev.1 starts January 18, 2027 (overlapping the final week of Architect Layout review) and progresses through 3 revision and client review rounds until April 3, 2027.</li><li><strong>ID Shop Drawing (Task 12):</strong> Starts March 22, 2027 (overlapping ID 3D Rev.3 & Final Review) and completes August 20, 2027.</li>`
   };
 
   const defaultMilestones = [
-    { date: "Jan 15, 2027", title: "Architectural Layout Finalization", desc: "Completion of 3 revision rounds and 2 client reviews" },
-    { date: "Feb 12, 2027", title: "ID Design 75% Submission", desc: "Client review concludes Feb 19, 2027" },
-    { date: "Mar 12, 2027", title: "ID Design 100% Submission", desc: "Client review concludes Mar 19, 2027" },
-    { date: "Aug 20, 2027", title: "ID Shop Drawing Completion", desc: "Final approved shop drawings delivered" }
+    { date: "Jan 22, 2027", title: "Architect Layout Finalized", desc: "Client Review & Finalize (Rev.2) completed" },
+    { date: "Feb 13, 2027", title: "ID 3D Modelling & Rendering (Rev.1)", desc: "4-week initial 3D phase; Client Review ends Feb 19" },
+    { date: "Apr 03, 2027", title: "ID 3D Modelling & Rendering Finalized", desc: "Completion of Rev.2, Rev.3 & Client Final Review" },
+    { date: "Aug 20, 2027", title: "ID Shop Drawing Completion", desc: "Final shop drawings completed (starts Mar 22, 2027)" }
   ];
 
   const defaultTasks = [
-    { name: "Revise Architect Layout as per Client latest comment", owner: "SMCD", start: "2026-12-14", end: "2026-12-18" },
-    { name: "Client Review (1st Review/Comment)", owner: "Client", start: "2026-12-21", end: "2026-12-25" },
-    { name: "Revise Architect Layout as per Client 1st comment", owner: "SMCD", start: "2026-12-28", end: "2027-01-04" },
-    { name: "Client Review (2nd Review/Comment)", owner: "Client", start: "2027-01-04", end: "2027-01-08" },
-    { name: "Revise Architect Layout as per Client 2nd comment", owner: "SMCD", start: "2027-01-11", end: "2027-01-15" },
-    { name: "Start from ID Design 75%", owner: "SMCD", start: "2027-01-15", end: "2027-02-12" },
-    { name: "Client Review (ID Design 75%)", owner: "Client", start: "2027-02-15", end: "2027-02-19" },
-    { name: "ID Design 100%", owner: "SMCD", start: "2027-02-22", end: "2027-03-12" },
-    { name: "Client Review (ID Design 100%)", owner: "Client", start: "2027-03-15", end: "2027-03-19" },
-    { name: "ID Shop Drawing", owner: "SMCD", start: "2027-03-22", end: "2027-08-20" }
+    { name: "Final comment on Architect Layout", owner: "Client", start: "2026-12-14", end: "2026-12-18", duration: "1 week" },
+    { name: "Revise Architect Layout (Rev.1)", owner: "SMCD", start: "2026-12-21", end: "2026-12-25", duration: "1 week" },
+    { name: "Client Review (Rev.1)", owner: "Client", start: "2026-12-28", end: "2027-01-04", duration: "1 week" },
+    { name: "Revise Architect Layout (Rev.2)", owner: "SMCD", start: "2027-01-04", end: "2027-01-09", duration: "1 week" },
+    { name: "Client Review and Finalize (Rev.2)", owner: "Client", start: "2027-01-11", end: "2027-01-22", duration: "2 weeks" },
+    { name: "ID Design 3D Modelling & Rendering (Rev.1)", owner: "SMCD", start: "2027-01-18", end: "2027-02-13", duration: "4 weeks" },
+    { name: "Client Review (Rev.1)", owner: "Client", start: "2027-02-15", end: "2027-02-19", duration: "1 week" },
+    { name: "ID Design 3D Modelling & Rendering (Rev.2)", owner: "SMCD", start: "2027-02-22", end: "2027-03-06", duration: "2 weeks" },
+    { name: "Client Review (Rev.2)", owner: "Client", start: "2027-03-08", end: "2027-03-12", duration: "1 week" },
+    { name: "ID Design 3D Modelling & Rendering (Rev.3)", owner: "SMCD", start: "2027-03-15", end: "2027-03-27", duration: "2 weeks" },
+    { name: "Client Review and Finalize (Rev.3)", owner: "Client", start: "2027-03-29", end: "2027-04-03", duration: "1 week" },
+    { name: "ID Shop Drawing", owner: "SMCD", start: "2027-03-22", end: "2027-08-20", duration: "12 weeks" }
   ];
 
   const defaultViewMode = "month";
+  const defaultPaperSettings = { size: "A4", orientation: "landscape", previewFrame: true };
   // EMBEDDED_DEFAULT_DATA_END
 </script>
 
 <script>
-  const STORAGE_KEY = 'cubc_schedule_state_v3';
+  const STORAGE_KEY = 'cubc_schedule_state_v5';
   const MS_PER_DAY = 86400000;
+  const HEADER_STATIC_COLS = 7;
   let savedState = null;
   try {
     savedState = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -685,6 +870,9 @@
   let milestones = (savedState && savedState.milestones) ? savedState.milestones : JSON.parse(JSON.stringify(defaultMilestones));
   let tasks = (savedState && savedState.tasks) ? savedState.tasks : JSON.parse(JSON.stringify(defaultTasks));
   let viewMode = (savedState && savedState.viewMode) ? savedState.viewMode : (typeof defaultViewMode !== 'undefined' ? defaultViewMode : 'month');
+  let paperSettings = (savedState && savedState.paperSettings)
+    ? savedState.paperSettings
+    : (typeof defaultPaperSettings !== 'undefined' ? JSON.parse(JSON.stringify(defaultPaperSettings)) : { size: "A4", orientation: "landscape", previewFrame: true });
 
   function parseLocalDate(str) {
     if (!str) return null;
@@ -693,8 +881,64 @@
     return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
   }
 
+  function calcDurationText(startStr, endStr) {
+    const s = parseLocalDate(startStr);
+    const e = parseLocalDate(endStr);
+    if (!s || !e || isNaN(s) || isNaN(e) || e < s) return "-";
+    const days = Math.round((e.getTime() - s.getTime()) / MS_PER_DAY) + 1;
+    const weeks = Math.max(1, Math.round(days / 7));
+    return weeks === 1 ? "1 week" : `${weeks} weeks`;
+  }
+
   function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ meta, milestones, tasks, viewMode }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ meta, milestones, tasks, viewMode, paperSettings }));
+  }
+
+  function applyPaperSettings() {
+    const sizeSel = document.getElementById('paperSizeSelect');
+    const orientSel = document.getElementById('paperOrientSelect');
+    const previewChk = document.getElementById('paperPreviewToggle');
+    const container = document.getElementById('sheetContainer');
+    const badge = document.getElementById('paperInfoBadge');
+    const pageStyle = document.getElementById('dynamicPageStyle');
+
+    sizeSel.value = paperSettings.size;
+    orientSel.value = paperSettings.orientation;
+    previewChk.checked = paperSettings.previewFrame;
+
+    // Update @page CSS rule dynamically so browser Print/PDF picks up A3/A4 + Landscape/Portrait
+    if (pageStyle) {
+      pageStyle.textContent = `
+  @page {
+    size: ${paperSettings.size} ${paperSettings.orientation};
+    margin: ${paperSettings.size === 'A3' ? '12mm' : '10mm'};
+  }
+`;
+    }
+
+    // Update body class for print scaling rules
+    document.body.className = `print-${paperSettings.size}-${paperSettings.orientation}`;
+
+    // Update on-screen sheet preview frame
+    container.className = 'container';
+    if (paperSettings.previewFrame) {
+      container.classList.add('paper-preview', `size-${paperSettings.size}`, `orient-${paperSettings.orientation}`);
+    }
+
+    const orientLabel = paperSettings.orientation.charAt(0).toUpperCase() + paperSettings.orientation.slice(1);
+    const dims = paperSettings.size === 'A3'
+      ? (paperSettings.orientation === 'landscape' ? '420 × 297 mm' : '297 × 420 mm')
+      : (paperSettings.orientation === 'landscape' ? '297 × 210 mm' : '210 × 297 mm');
+    badge.textContent = `Paper: ${paperSettings.size} ${orientLabel} (${dims})`;
+  }
+
+  function updatePaperSettings() {
+    paperSettings.size = document.getElementById('paperSizeSelect').value;
+    paperSettings.orientation = document.getElementById('paperOrientSelect').value;
+    paperSettings.previewFrame = document.getElementById('paperPreviewToggle').checked;
+    saveState();
+    applyPaperSettings();
+    renderGantt();
   }
 
   function setViewMode(mode) {
@@ -780,8 +1024,12 @@
     const columns = [];
     let rangeStart, rangeEnd, colWidthPx;
 
+    // Adjust column width slightly based on paper size/orientation for clean fit
+    const isLargeSheet = (paperSettings.size === 'A3' && paperSettings.orientation === 'landscape');
+    const isNarrowSheet = (paperSettings.size === 'A4' && paperSettings.orientation === 'portrait');
+
     if (viewMode === 'day') {
-      colWidthPx = 36;
+      colWidthPx = isLargeSheet ? 40 : 34;
       rangeStart = new Date(minDate.getFullYear(), minDate.getMonth(), minDate.getDate() - 2);
       rangeEnd = new Date(maxDate.getFullYear(), maxDate.getMonth(), maxDate.getDate() + 3);
       let curr = new Date(rangeStart.getTime());
@@ -795,13 +1043,11 @@
         curr = new Date(curr.getFullYear(), curr.getMonth(), curr.getDate() + 1);
       }
     } else if (viewMode === 'week') {
-      colWidthPx = 68;
-      // Align rangeStart to Monday of minDate's week
+      colWidthPx = isLargeSheet ? 74 : 64;
       const dayOfWeek = minDate.getDay();
       const diffToMon = (dayOfWeek === 0 ? -6 : 1 - dayOfWeek);
       rangeStart = new Date(minDate.getFullYear(), minDate.getMonth(), minDate.getDate() + diffToMon);
 
-      // Align rangeEnd to Sunday of maxDate's week
       const endDayOfWeek = maxDate.getDay();
       const diffToSun = (endDayOfWeek === 0 ? 0 : 7 - endDayOfWeek);
       rangeEnd = new Date(maxDate.getFullYear(), maxDate.getMonth(), maxDate.getDate() + diffToSun);
@@ -818,8 +1064,7 @@
         weekNum++;
       }
     } else {
-      // Month view (default)
-      colWidthPx = 64;
+      colWidthPx = isLargeSheet ? 96 : (isNarrowSheet ? 46 : 56);
       rangeStart = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
       rangeEnd = new Date(maxDate.getFullYear(), maxDate.getMonth() + 1, 0);
 
@@ -843,10 +1088,9 @@
     const totalDays = Math.round((rangeEnd.getTime() - rangeStart.getTime()) / MS_PER_DAY) + 1;
     const totalTimelineWidthPx = columns.length * colWidthPx;
 
-    // Render Header Time Columns
     const headerRow = document.getElementById('tableHeaderRow');
-    while (headerRow.children.length > 6) {
-      headerRow.removeChild(headerRow.children[5]);
+    while (headerRow.children.length > HEADER_STATIC_COLS) {
+      headerRow.removeChild(headerRow.children[HEADER_STATIC_COLS - 1]);
     }
     const delHeader = headerRow.lastElementChild;
 
@@ -861,13 +1105,14 @@
       headerRow.insertBefore(th, delHeader);
     });
 
-    // Render Rows
     const tbody = document.getElementById('ganttBody');
     tbody.innerHTML = '';
 
     tasks.forEach((task, idx) => {
       const tr = document.createElement('tr');
-      const ownerClass = task.owner === 'Client' ? 'owner-client' : 'owner-smcd';
+      const isClient = task.owner === 'Client';
+      const ownerClass = isClient ? 'owner-client' : 'owner-smcd';
+      const durText = task.duration || calcDurationText(task.start, task.end);
 
       let leftPct = 0;
       let widthPct = 0;
@@ -880,12 +1125,11 @@
         widthPct = (durationDays / totalDays) * 100;
       }
 
-      // Build background grid lines matching column width
       let bgStyle = `width: ${totalTimelineWidthPx}px; min-width: ${totalTimelineWidthPx}px; background-size: ${colWidthPx}px 100%; background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px);`;
 
       tr.innerHTML = `
         <td class="sticky-col-1" style="text-align: center; font-weight: 600; color: var(--text-muted);">${idx + 1}</td>
-        <td class="sticky-col-2" contenteditable="true" onblur="updateTask(${idx}, 'name', this.innerText)" style="font-weight: 500; ${task.owner === 'Client' ? 'color: #b45309;' : ''}">${task.name}</td>
+        <td class="sticky-col-2" contenteditable="true" onblur="updateTask(${idx}, 'name', this.innerText)" style="font-weight: 500; ${isClient ? 'color: #b45309;' : ''}">${task.name}</td>
         <td class="sticky-col-3">
           <select class="owner-select ${ownerClass}" onchange="updateTask(${idx}, 'owner', this.value)">
             <option value="SMCD" ${task.owner === 'SMCD' ? 'selected' : ''}>SMCD</option>
@@ -894,12 +1138,15 @@
         </td>
         <td class="sticky-col-4"><input type="date" value="${task.start}" onchange="updateTask(${idx}, 'start', this.value)"></td>
         <td class="sticky-col-5"><input type="date" value="${task.end}" onchange="updateTask(${idx}, 'end', this.value)"></td>
+        <td class="sticky-col-6">
+          <span class="dur-badge ${isClient ? 'dur-client' : ''}" contenteditable="true" onblur="updateTask(${idx}, 'duration', this.innerText)">${durText}</span>
+        </td>
         <td colspan="${columns.length}" class="gantt-cell" style="${bgStyle}">
           <div class="gantt-timeline-container">
-            <div class="gantt-bar ${ownerClass}" style="left: ${Math.max(0, leftPct)}%; width: ${Math.max(0.4, widthPct)}%;" title="${task.name} (${task.start} to ${task.end})"></div>
+            <div class="gantt-bar ${ownerClass}" style="left: ${Math.max(0, leftPct)}%; width: ${Math.max(0.4, widthPct)}%;" title="${task.name} (${task.start} to ${task.end} • ${durText})"></div>
           </div>
         </td>
-        <td class="no-print" style="text-align: center; width: 36px; min-width: 36px;">
+        <td class="no-print" style="text-align: center; width: 34px; min-width: 34px;">
           <button class="btn-del" title="Delete Row" onclick="deleteTaskRow(${idx})">✕</button>
         </td>
       `;
@@ -909,6 +1156,9 @@
 
   function updateTask(idx, field, val) {
     tasks[idx][field] = val.trim();
+    if (field === 'start' || field === 'end') {
+      tasks[idx].duration = calcDurationText(tasks[idx].start, tasks[idx].end);
+    }
     saveState();
     renderGantt();
   }
@@ -920,7 +1170,8 @@
       name: "New Project Task",
       owner: "SMCD",
       start: defaultStart,
-      end: defaultStart
+      end: defaultStart,
+      duration: "1 week"
     });
     saveState();
     renderGantt();
@@ -933,13 +1184,17 @@
   }
 
   function resetData() {
-    if (confirm("Reset all milestones, notes, and tasks back to the embedded defaults?")) {
+    if (confirm("Reset all milestones, notes, tasks, and page settings back to defaults?")) {
       meta = JSON.parse(JSON.stringify(defaultMeta));
       milestones = JSON.parse(JSON.stringify(defaultMilestones));
       tasks = JSON.parse(JSON.stringify(defaultTasks));
       viewMode = typeof defaultViewMode !== 'undefined' ? defaultViewMode : 'month';
+      paperSettings = typeof defaultPaperSettings !== 'undefined'
+        ? JSON.parse(JSON.stringify(defaultPaperSettings))
+        : { size: "A4", orientation: "landscape", previewFrame: true };
       localStorage.removeItem(STORAGE_KEY);
       applyMeta();
+      applyPaperSettings();
       updateViewButtons();
       renderMilestones();
       renderGantt();
@@ -958,8 +1213,8 @@
 
     const clonedHeaderRow = docClone.querySelector('#tableHeaderRow');
     if (clonedHeaderRow) {
-      while (clonedHeaderRow.children.length > 6) {
-        clonedHeaderRow.removeChild(clonedHeaderRow.children[5]);
+      while (clonedHeaderRow.children.length > HEADER_STATIC_COLS) {
+        clonedHeaderRow.removeChild(clonedHeaderRow.children[HEADER_STATIC_COLS - 1]);
       }
     }
 
@@ -974,6 +1229,8 @@
   const defaultTasks = ${JSON.stringify(tasks, null, 2)};
 
   const defaultViewMode = ${JSON.stringify(viewMode)};
+
+  const defaultPaperSettings = ${JSON.stringify(paperSettings)};
   // EMBEDDED_DEFAULT_DATA_END
 `;
     }
@@ -992,6 +1249,7 @@
 
   // Initial Render
   applyMeta();
+  applyPaperSettings();
   updateViewButtons();
   renderMilestones();
   renderGantt();
