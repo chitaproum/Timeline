@@ -170,7 +170,6 @@
     transition: max-width 0.25s ease, padding 0.25s ease, min-height 0.25s ease;
   }
 
-  /* Paper Preview Frame Dimensions (96 DPI equivalent) */
   .container.paper-preview {
     border-radius: 4px;
     box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
@@ -178,26 +177,26 @@
   }
 
   .container.paper-preview.size-A4.orient-landscape {
-    max-width: 1123px; /* 297mm */
-    min-height: 794px; /* 210mm */
+    max-width: 1123px;
+    min-height: 794px;
     padding: 24px 28px;
   }
 
   .container.paper-preview.size-A4.orient-portrait {
-    max-width: 794px; /* 210mm */
-    min-height: 1123px; /* 297mm */
+    max-width: 794px;
+    min-height: 1123px;
     padding: 24px 24px;
   }
 
   .container.paper-preview.size-A3.orient-landscape {
-    max-width: 1587px; /* 420mm */
-    min-height: 1123px; /* 297mm */
+    max-width: 1587px;
+    min-height: 1123px;
     padding: 28px 34px;
   }
 
   .container.paper-preview.size-A3.orient-portrait {
-    max-width: 1123px; /* 297mm */
-    min-height: 1587px; /* 420mm */
+    max-width: 1123px;
+    min-height: 1587px;
     padding: 28px 30px;
   }
 
@@ -321,8 +320,31 @@
   .gantt-controls {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
     flex-wrap: wrap;
+  }
+
+  .control-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #f8fafc;
+    padding: 3px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .control-pill select {
+    border: none;
+    background: transparent;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    outline: none;
   }
 
   .view-switcher {
@@ -334,7 +356,7 @@
   }
 
   .view-btn {
-    padding: 4px 11px;
+    padding: 4px 10px;
     border: none;
     background: transparent;
     color: var(--text-muted);
@@ -358,20 +380,20 @@
 
   .legend {
     display: flex;
-    gap: 14px;
-    font-size: 0.82rem;
+    gap: 12px;
+    font-size: 0.8rem;
     align-items: center;
   }
 
   .legend-item {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
 
   .swatch {
-    width: 13px;
-    height: 13px;
+    width: 12px;
+    height: 12px;
     border-radius: 3px;
     display: inline-block;
   }
@@ -407,7 +429,7 @@
     white-space: nowrap;
   }
 
-  /* Sticky left columns for horizontal scrolling in Week & Day views */
+  /* 5 Sticky left columns (#, Task, Owner, Start, End) */
   .sticky-col-1 {
     position: sticky;
     left: 0;
@@ -423,14 +445,14 @@
     left: 32px;
     z-index: 3;
     background: inherit;
-    width: 215px;
-    min-width: 215px;
-    max-width: 215px;
+    width: 220px;
+    min-width: 220px;
+    max-width: 220px;
   }
 
   .sticky-col-3 {
     position: sticky;
-    left: 247px;
+    left: 252px;
     z-index: 3;
     background: inherit;
     width: 80px;
@@ -440,7 +462,7 @@
 
   .sticky-col-4 {
     position: sticky;
-    left: 327px;
+    left: 332px;
     z-index: 3;
     background: inherit;
     width: 104px;
@@ -450,24 +472,13 @@
 
   .sticky-col-5 {
     position: sticky;
-    left: 431px;
+    left: 436px;
     z-index: 3;
     background: inherit;
     width: 104px;
     min-width: 104px;
     max-width: 104px;
-  }
-
-  .sticky-col-6 {
-    position: sticky;
-    left: 535px;
-    z-index: 3;
-    background: inherit;
-    width: 70px;
-    min-width: 70px;
-    max-width: 70px;
     box-shadow: 2px 0 5px -2px rgba(0, 0, 0, 0.08);
-    text-align: center;
   }
 
   thead th[class*="sticky-col-"] {
@@ -481,21 +492,6 @@
 
   tbody td[class*="sticky-col-"] {
     background: #ffffff;
-  }
-
-  .dur-badge {
-    display: inline-block;
-    padding: 2px 5px;
-    border-radius: 4px;
-    font-size: 0.76rem;
-    font-weight: 600;
-    background: #f1f5f9;
-    color: var(--text-muted);
-  }
-
-  .dur-badge.dur-client {
-    background: #fffbeb;
-    color: #b45309;
   }
 
   th.time-col {
@@ -522,23 +518,36 @@
     padding: 0;
     border-left: 1px solid #f1f5f9;
     position: relative;
-    height: 36px;
+    height: 38px;
   }
 
   .gantt-timeline-container {
     position: relative;
-    height: 20px;
+    height: 24px;
     width: 100%;
   }
 
-  .gantt-bar {
+  .gantt-bar-wrap {
     position: absolute;
-    height: 16px;
     top: 2px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s ease;
+  }
+
+  .gantt-bar {
+    height: 18px;
+    width: 100%;
     border-radius: 4px;
     min-width: 4px;
-    transition: all 0.2s ease;
     box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0 5px;
+    position: relative;
   }
 
   .gantt-bar.owner-smcd {
@@ -547,6 +556,36 @@
 
   .gantt-bar.owner-client {
     background: var(--client-color);
+  }
+
+  .gantt-bar-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    cursor: text;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+  }
+
+  /* When bar is narrow, float duration label cleanly right next to the bar */
+  .gantt-bar-wrap.narrow-bar .gantt-bar-label {
+    position: absolute;
+    left: calc(100% + 5px);
+    color: var(--text);
+    text-shadow: none;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  .gantt-bar-wrap.narrow-bar.owner-client .gantt-bar-label {
+    color: #b45309;
+  }
+
+  .gantt-bar-wrap.narrow-bar.owner-smcd .gantt-bar-label {
+    color: #1d4ed8;
   }
 
   .owner-select {
@@ -698,7 +737,6 @@
       break-inside: avoid;
     }
 
-    /* Compact adjustments for A4 Portrait */
     body.print-A4-portrait table {
       font-size: 0.64rem !important;
     }
@@ -719,7 +757,7 @@
 
 <div class="toolbar no-print">
   <div class="toolbar-info">
-    <span>✏️ <strong>Edit & Layout:</strong> Click text/dates to edit. Choose paper size & orientation for preview and PDF export.</span>
+    <span>✏️ <strong>Edit & Layout:</strong> Click text, dates, or bar duration labels to edit.</span>
   </div>
   <div class="toolbar-actions">
     <div class="paper-controls" title="Configure Paper Size & Orientation">
@@ -750,11 +788,11 @@
     <header>
       <div>
         <h1 contenteditable="true" id="docTitle" oninput="saveHeaderMeta()">CUBC Architect and ID Design</h1>
-        <div class="subtitle" contenteditable="true" id="docSubtitle" oninput="saveHeaderMeta()">Project Milestones & Master Schedule (Dec 2026 – Aug 2027)</div>
+        <div class="subtitle" contenteditable="true" id="docSubtitle" oninput="saveHeaderMeta()">Project Milestones & Master Schedule (Dec 2026 – Jun 2027)</div>
       </div>
       <div class="header-badges">
-        <div class="paper-badge no-print" id="paperInfoBadge">Layout: A4 Landscape</div>
-        <div class="meta-badge" contenteditable="true" id="docStatus" oninput="saveHeaderMeta()">Status: Revised Schedule (12 Tasks)</div>
+        <div class="paper-badge no-print" id="paperInfoBadge">Paper: A4 Landscape (297 × 210 mm)</div>
+        <div class="meta-badge" contenteditable="true" id="docStatus" oninput="saveHeaderMeta()">Status: Updated Schedule (12 Tasks)</div>
       </div>
     </header>
 
@@ -772,10 +810,17 @@
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
         <h2 style="margin-bottom: 0;" contenteditable="true" id="ganttHeading" oninput="saveHeaderMeta()">Master Timeline & Gantt Chart</h2>
         <div class="gantt-controls">
+          <div class="control-pill no-print" title="Fit timeline neatly to screen or expand full scale">
+            <span>🔍 Zoom:</span>
+            <select id="fitModeSelect" onchange="setFitMode(this.value)" aria-label="Timeline Fit Mode">
+              <option value="fit">Fit to View</option>
+              <option value="scroll">Full Scale (Scroll)</option>
+            </select>
+          </div>
           <div class="view-switcher no-print" role="group" aria-label="Timeline View Mode">
             <button class="view-btn" id="btnViewDay" onclick="setViewMode('day')">Day</button>
-            <button class="view-btn" id="btnViewWeek" onclick="setViewMode('week')">Week</button>
-            <button class="view-btn active" id="btnViewMonth" onclick="setViewMode('month')">Month</button>
+            <button class="view-btn active" id="btnViewWeek" onclick="setViewMode('week')">Week</button>
+            <button class="view-btn" id="btnViewMonth" onclick="setViewMode('month')">Month</button>
           </div>
           <div class="legend">
             <div class="legend-item"><span class="swatch swatch-smcd"></span> <span>SMCD Execution</span></div>
@@ -784,7 +829,7 @@
         </div>
       </div>
 
-      <div class="table-wrapper">
+      <div class="table-wrapper" id="tableWrapper">
         <table id="ganttTable">
           <thead>
             <tr id="tableHeaderRow">
@@ -793,7 +838,6 @@
               <th class="sticky-col-3">Owner</th>
               <th class="sticky-col-4">Start Date</th>
               <th class="sticky-col-5">End Date</th>
-              <th class="sticky-col-6" style="text-align: center;">Duration</th>
               <!-- Dynamic Time Columns injected here -->
               <th class="no-print" style="width: 34px; min-width: 34px;"></th>
             </tr>
@@ -811,7 +855,7 @@
         <ul contenteditable="true" id="notesList" oninput="saveHeaderMeta()">
           <li><strong>Architect Layout Sequence (Tasks 1–5):</strong> Begins with Client's final comment (Dec 14–18, 2026), followed by two SMCD layout revisions and Client sign-off ending January 22, 2027.</li>
           <li><strong>Overlapping ID 3D Modelling & Rendering (Tasks 6–11):</strong> Rev.1 starts January 18, 2027 (overlapping the final week of Architect Layout review) and progresses through 3 revision and client review rounds until April 3, 2027.</li>
-          <li><strong>ID Shop Drawing (Task 12):</strong> Starts March 22, 2027 (overlapping ID 3D Rev.3 & Final Review) and completes August 20, 2027.</li>
+          <li><strong>ID Shop Drawing (Task 12):</strong> Starts March 22, 2027 (12 weeks duration, completing June 12, 2027) so the entire schedule fits cleanly within 26 weeks.</li>
         </ul>
       </div>
     </section>
@@ -822,19 +866,19 @@
   // EMBEDDED_DEFAULT_DATA_START
   const defaultMeta = {
     docTitle: "CUBC Architect and ID Design",
-    docSubtitle: "Project Milestones & Master Schedule (Dec 2026 – Aug 2027)",
-    docStatus: "Status: Revised Schedule (12 Tasks)",
+    docSubtitle: "Project Milestones & Master Schedule (Dec 2026 – Jun 2027)",
+    docStatus: "Status: Updated Schedule (12 Tasks)",
     milestonesHeading: "Key Project Milestones",
     ganttHeading: "Master Timeline & Gantt Chart",
     notesHeading: "Schedule Notes & Key Updates:",
-    notesListHTML: `<li><strong>Architect Layout Sequence (Tasks 1–5):</strong> Begins with Client's final comment (Dec 14–18, 2026), followed by two SMCD layout revisions and Client sign-off ending January 22, 2027.</li><li><strong>Overlapping ID 3D Modelling & Rendering (Tasks 6–11):</strong> Rev.1 starts January 18, 2027 (overlapping the final week of Architect Layout review) and progresses through 3 revision and client review rounds until April 3, 2027.</li><li><strong>ID Shop Drawing (Task 12):</strong> Starts March 22, 2027 (overlapping ID 3D Rev.3 & Final Review) and completes August 20, 2027.</li>`
+    notesListHTML: `<li><strong>Architect Layout Sequence (Tasks 1–5):</strong> Begins with Client's final comment (Dec 14–18, 2026), followed by two SMCD layout revisions and Client sign-off ending January 22, 2027.</li><li><strong>Overlapping ID 3D Modelling & Rendering (Tasks 6–11):</strong> Rev.1 starts January 18, 2027 (overlapping the final week of Architect Layout review) and progresses through 3 revision and client review rounds until April 3, 2027.</li><li><strong>ID Shop Drawing (Task 12):</strong> Starts March 22, 2027 (12 weeks duration, completing June 12, 2027) so the entire schedule fits cleanly within 26 weeks.</li>`
   };
 
   const defaultMilestones = [
     { date: "Jan 22, 2027", title: "Architect Layout Finalized", desc: "Client Review & Finalize (Rev.2) completed" },
     { date: "Feb 13, 2027", title: "ID 3D Modelling & Rendering (Rev.1)", desc: "4-week initial 3D phase; Client Review ends Feb 19" },
     { date: "Apr 03, 2027", title: "ID 3D Modelling & Rendering Finalized", desc: "Completion of Rev.2, Rev.3 & Client Final Review" },
-    { date: "Aug 20, 2027", title: "ID Shop Drawing Completion", desc: "Final shop drawings completed (starts Mar 22, 2027)" }
+    { date: "Jun 12, 2027", title: "ID Shop Drawing Completion", desc: "12-week shop drawing phase completed (starts Mar 22, 2027)" }
   ];
 
   const defaultTasks = [
@@ -849,18 +893,19 @@
     { name: "Client Review (Rev.2)", owner: "Client", start: "2027-03-08", end: "2027-03-12", duration: "1 week" },
     { name: "ID Design 3D Modelling & Rendering (Rev.3)", owner: "SMCD", start: "2027-03-15", end: "2027-03-27", duration: "2 weeks" },
     { name: "Client Review and Finalize (Rev.3)", owner: "Client", start: "2027-03-29", end: "2027-04-03", duration: "1 week" },
-    { name: "ID Shop Drawing", owner: "SMCD", start: "2027-03-22", end: "2027-08-20", duration: "12 weeks" }
+    { name: "ID Shop Drawing", owner: "SMCD", start: "2027-03-22", end: "2027-06-12", duration: "12 weeks" }
   ];
 
-  const defaultViewMode = "month";
+  const defaultViewMode = "week";
+  const defaultFitMode = "fit";
   const defaultPaperSettings = { size: "A4", orientation: "landscape", previewFrame: true };
   // EMBEDDED_DEFAULT_DATA_END
 </script>
 
 <script>
-  const STORAGE_KEY = 'cubc_schedule_state_v5';
+  const STORAGE_KEY = 'cubc_schedule_state_v6';
   const MS_PER_DAY = 86400000;
-  const HEADER_STATIC_COLS = 7;
+  const HEADER_STATIC_COLS = 6; // #, Task, Owner, Start, End, Delete
   let savedState = null;
   try {
     savedState = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -869,7 +914,8 @@
   let meta = (savedState && savedState.meta) ? savedState.meta : JSON.parse(JSON.stringify(defaultMeta));
   let milestones = (savedState && savedState.milestones) ? savedState.milestones : JSON.parse(JSON.stringify(defaultMilestones));
   let tasks = (savedState && savedState.tasks) ? savedState.tasks : JSON.parse(JSON.stringify(defaultTasks));
-  let viewMode = (savedState && savedState.viewMode) ? savedState.viewMode : (typeof defaultViewMode !== 'undefined' ? defaultViewMode : 'month');
+  let viewMode = (savedState && savedState.viewMode) ? savedState.viewMode : (typeof defaultViewMode !== 'undefined' ? defaultViewMode : 'week');
+  let fitMode = (savedState && savedState.fitMode) ? savedState.fitMode : (typeof defaultFitMode !== 'undefined' ? defaultFitMode : 'fit');
   let paperSettings = (savedState && savedState.paperSettings)
     ? savedState.paperSettings
     : (typeof defaultPaperSettings !== 'undefined' ? JSON.parse(JSON.stringify(defaultPaperSettings)) : { size: "A4", orientation: "landscape", previewFrame: true });
@@ -891,7 +937,7 @@
   }
 
   function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ meta, milestones, tasks, viewMode, paperSettings }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ meta, milestones, tasks, viewMode, fitMode, paperSettings }));
   }
 
   function applyPaperSettings() {
@@ -906,7 +952,6 @@
     orientSel.value = paperSettings.orientation;
     previewChk.checked = paperSettings.previewFrame;
 
-    // Update @page CSS rule dynamically so browser Print/PDF picks up A3/A4 + Landscape/Portrait
     if (pageStyle) {
       pageStyle.textContent = `
   @page {
@@ -916,10 +961,8 @@
 `;
     }
 
-    // Update body class for print scaling rules
     document.body.className = `print-${paperSettings.size}-${paperSettings.orientation}`;
 
-    // Update on-screen sheet preview frame
     container.className = 'container';
     if (paperSettings.previewFrame) {
       container.classList.add('paper-preview', `size-${paperSettings.size}`, `orient-${paperSettings.orientation}`);
@@ -948,10 +991,18 @@
     renderGantt();
   }
 
+  function setFitMode(mode) {
+    fitMode = mode;
+    document.getElementById('fitModeSelect').value = fitMode;
+    saveState();
+    renderGantt();
+  }
+
   function updateViewButtons() {
     document.getElementById('btnViewDay').classList.toggle('active', viewMode === 'day');
     document.getElementById('btnViewWeek').classList.toggle('active', viewMode === 'week');
     document.getElementById('btnViewMonth').classList.toggle('active', viewMode === 'month');
+    document.getElementById('fitModeSelect').value = fitMode;
   }
 
   function applyMeta() {
@@ -1010,7 +1061,7 @@
 
   function getTimelineColumns() {
     let minDate = new Date(2026, 11, 14);
-    let maxDate = new Date(2027, 7, 20);
+    let maxDate = new Date(2027, 5, 12);
 
     tasks.forEach(t => {
       const s = parseLocalDate(t.start);
@@ -1022,16 +1073,12 @@
     const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     const columns = [];
-    let rangeStart, rangeEnd, colWidthPx;
-
-    // Adjust column width slightly based on paper size/orientation for clean fit
-    const isLargeSheet = (paperSettings.size === 'A3' && paperSettings.orientation === 'landscape');
-    const isNarrowSheet = (paperSettings.size === 'A4' && paperSettings.orientation === 'portrait');
+    let rangeStart, rangeEnd, fullScaleColWidthPx;
 
     if (viewMode === 'day') {
-      colWidthPx = isLargeSheet ? 40 : 34;
-      rangeStart = new Date(minDate.getFullYear(), minDate.getMonth(), minDate.getDate() - 2);
-      rangeEnd = new Date(maxDate.getFullYear(), maxDate.getMonth(), maxDate.getDate() + 3);
+      fullScaleColWidthPx = 34;
+      rangeStart = new Date(minDate.getFullYear(), minDate.getMonth(), minDate.getDate() - 1);
+      rangeEnd = new Date(maxDate.getFullYear(), maxDate.getMonth(), maxDate.getDate() + 2);
       let curr = new Date(rangeStart.getTime());
       while (curr <= rangeEnd) {
         const isWeekend = (curr.getDay() === 0 || curr.getDay() === 6);
@@ -1043,7 +1090,7 @@
         curr = new Date(curr.getFullYear(), curr.getMonth(), curr.getDate() + 1);
       }
     } else if (viewMode === 'week') {
-      colWidthPx = isLargeSheet ? 74 : 64;
+      fullScaleColWidthPx = 56;
       const dayOfWeek = minDate.getDay();
       const diffToMon = (dayOfWeek === 0 ? -6 : 1 - dayOfWeek);
       rangeStart = new Date(minDate.getFullYear(), minDate.getMonth(), minDate.getDate() + diffToMon);
@@ -1064,7 +1111,7 @@
         weekNum++;
       }
     } else {
-      colWidthPx = isLargeSheet ? 96 : (isNarrowSheet ? 46 : 56);
+      fullScaleColWidthPx = 76;
       rangeStart = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
       rangeEnd = new Date(maxDate.getFullYear(), maxDate.getMonth() + 1, 0);
 
@@ -1080,6 +1127,18 @@
       }
     }
 
+    // Calculate column width based on Fit Mode vs Scroll Mode
+    const wrapper = document.getElementById('tableWrapper');
+    const wrapperWidth = wrapper ? wrapper.clientWidth : 1060;
+    const fixedColsWidth = 32 + 220 + 80 + 104 + 104 + 34; // 574px
+    const availableTimelineWidth = Math.max(260, wrapperWidth - fixedColsWidth - 4);
+
+    let colWidthPx = fullScaleColWidthPx;
+    if (fitMode === 'fit') {
+      const minReadableWidth = viewMode === 'day' ? 14 : (viewMode === 'week' ? 20 : 42);
+      colWidthPx = Math.max(minReadableWidth, availableTimelineWidth / columns.length);
+    }
+
     return { columns, rangeStart, rangeEnd, colWidthPx };
   }
 
@@ -1087,6 +1146,7 @@
     const { columns, rangeStart, rangeEnd, colWidthPx } = getTimelineColumns();
     const totalDays = Math.round((rangeEnd.getTime() - rangeStart.getTime()) / MS_PER_DAY) + 1;
     const totalTimelineWidthPx = columns.length * colWidthPx;
+    const compactHeader = colWidthPx < 36;
 
     const headerRow = document.getElementById('tableHeaderRow');
     while (headerRow.children.length > HEADER_STATIC_COLS) {
@@ -1099,8 +1159,9 @@
       th.className = 'time-col' + (col.isWeekend ? ' weekend-col' : '');
       th.style.width = `${colWidthPx}px`;
       th.style.minWidth = `${colWidthPx}px`;
+      if (compactHeader) th.style.fontSize = '0.64rem';
       th.innerHTML = col.subLabel
-        ? `${col.label}<span class="sub-label">${col.subLabel}</span>`
+        ? `${col.label}<span class="sub-label" style="${compactHeader ? 'font-size:0.55rem;' : ''}">${col.subLabel}</span>`
         : col.label;
       headerRow.insertBefore(th, delHeader);
     });
@@ -1125,6 +1186,9 @@
         widthPct = (durationDays / totalDays) * 100;
       }
 
+      const barPixelWidth = (widthPct / 100) * totalTimelineWidthPx;
+      const isNarrowBar = barPixelWidth < 54;
+
       let bgStyle = `width: ${totalTimelineWidthPx}px; min-width: ${totalTimelineWidthPx}px; background-size: ${colWidthPx}px 100%; background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px);`;
 
       tr.innerHTML = `
@@ -1138,12 +1202,13 @@
         </td>
         <td class="sticky-col-4"><input type="date" value="${task.start}" onchange="updateTask(${idx}, 'start', this.value)"></td>
         <td class="sticky-col-5"><input type="date" value="${task.end}" onchange="updateTask(${idx}, 'end', this.value)"></td>
-        <td class="sticky-col-6">
-          <span class="dur-badge ${isClient ? 'dur-client' : ''}" contenteditable="true" onblur="updateTask(${idx}, 'duration', this.innerText)">${durText}</span>
-        </td>
         <td colspan="${columns.length}" class="gantt-cell" style="${bgStyle}">
           <div class="gantt-timeline-container">
-            <div class="gantt-bar ${ownerClass}" style="left: ${Math.max(0, leftPct)}%; width: ${Math.max(0.4, widthPct)}%;" title="${task.name} (${task.start} to ${task.end} • ${durText})"></div>
+            <div class="gantt-bar-wrap ${ownerClass} ${isNarrowBar ? 'narrow-bar' : ''}" style="left: ${Math.max(0, leftPct)}%; width: ${Math.max(0.5, widthPct)}%;">
+              <div class="gantt-bar ${ownerClass}" title="${task.name} (${task.start} to ${task.end} • ${durText})">
+                <span class="gantt-bar-label" contenteditable="true" onblur="updateTask(${idx}, 'duration', this.innerText)">${durText}</span>
+              </div>
+            </div>
           </div>
         </td>
         <td class="no-print" style="text-align: center; width: 34px; min-width: 34px;">
@@ -1165,7 +1230,7 @@
 
   function addTaskRow() {
     const lastTask = tasks[tasks.length - 1];
-    const defaultStart = lastTask ? lastTask.end : "2027-08-20";
+    const defaultStart = lastTask ? lastTask.end : "2027-06-12";
     tasks.push({
       name: "New Project Task",
       owner: "SMCD",
@@ -1188,7 +1253,8 @@
       meta = JSON.parse(JSON.stringify(defaultMeta));
       milestones = JSON.parse(JSON.stringify(defaultMilestones));
       tasks = JSON.parse(JSON.stringify(defaultTasks));
-      viewMode = typeof defaultViewMode !== 'undefined' ? defaultViewMode : 'month';
+      viewMode = typeof defaultViewMode !== 'undefined' ? defaultViewMode : 'week';
+      fitMode = typeof defaultFitMode !== 'undefined' ? defaultFitMode : 'fit';
       paperSettings = typeof defaultPaperSettings !== 'undefined'
         ? JSON.parse(JSON.stringify(defaultPaperSettings))
         : { size: "A4", orientation: "landscape", previewFrame: true };
@@ -1230,6 +1296,8 @@
 
   const defaultViewMode = ${JSON.stringify(viewMode)};
 
+  const defaultFitMode = ${JSON.stringify(fitMode)};
+
   const defaultPaperSettings = ${JSON.stringify(paperSettings)};
   // EMBEDDED_DEFAULT_DATA_END
 `;
@@ -1246,6 +1314,10 @@
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   }
+
+  window.addEventListener('resize', () => {
+    if (fitMode === 'fit') renderGantt();
+  });
 
   // Initial Render
   applyMeta();
