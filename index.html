@@ -518,36 +518,32 @@
     padding: 0;
     border-left: 1px solid #f1f5f9;
     position: relative;
-    height: 38px;
+    height: 44px;
+    overflow: visible;
   }
 
   .gantt-timeline-container {
     position: relative;
-    height: 24px;
+    height: 40px;
     width: 100%;
+    overflow: visible;
   }
 
   .gantt-bar-wrap {
     position: absolute;
-    top: 2px;
-    height: 20px;
-    display: flex;
-    align-items: center;
+    bottom: 4px;
+    height: 16px;
+    display: block;
+    overflow: visible;
     transition: all 0.2s ease;
   }
 
   .gantt-bar {
-    height: 18px;
+    height: 16px;
     width: 100%;
     border-radius: 4px;
     min-width: 4px;
     box-shadow: 0 1px 2px rgba(0,0,0,0.15);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    padding: 0 5px;
-    position: relative;
   }
 
   .gantt-bar.owner-smcd {
@@ -558,34 +554,33 @@
     background: var(--client-color);
   }
 
+  /* Duration label ALWAYS shown centered directly on top of EVERY bar */
   .gantt-bar-label {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
     font-size: 0.68rem;
     font-weight: 700;
-    color: #ffffff;
     white-space: nowrap;
     letter-spacing: 0.01em;
-    line-height: 1;
+    line-height: 1.1;
     cursor: text;
-    text-shadow: 0 1px 1px rgba(0,0,0,0.2);
-  }
-
-  /* When bar is narrow, float duration label cleanly right next to the bar */
-  .gantt-bar-wrap.narrow-bar .gantt-bar-label {
-    position: absolute;
-    left: calc(100% + 5px);
-    color: var(--text);
-    text-shadow: none;
-    background: rgba(255, 255, 255, 0.85);
-    padding: 1px 4px;
+    padding: 1px 3px;
     border-radius: 3px;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: 2;
   }
 
-  .gantt-bar-wrap.narrow-bar.owner-client .gantt-bar-label {
-    color: #b45309;
-  }
-
-  .gantt-bar-wrap.narrow-bar.owner-smcd .gantt-bar-label {
+  .gantt-bar-wrap.owner-smcd .gantt-bar-label {
     color: #1d4ed8;
+  }
+
+  .gantt-bar-wrap.owner-client .gantt-bar-label {
+    color: #b45309;
   }
 
   .owner-select {
@@ -711,6 +706,16 @@
     td.gantt-cell {
       width: auto !important;
       min-width: auto !important;
+      height: 40px !important;
+    }
+
+    .gantt-timeline-container {
+      height: 36px !important;
+    }
+
+    .gantt-bar-label {
+      font-size: 0.62rem !important;
+      background: transparent !important;
     }
 
     input[type="date"] {
@@ -757,7 +762,7 @@
 
 <div class="toolbar no-print">
   <div class="toolbar-info">
-    <span>✏️ <strong>Edit & Layout:</strong> Click text, dates, or bar duration labels to edit.</span>
+    <span>✏️ <strong>Edit & Layout:</strong> Click text, dates, or duration labels above bars to edit.</span>
   </div>
   <div class="toolbar-actions">
     <div class="paper-controls" title="Configure Paper Size & Orientation">
@@ -903,9 +908,9 @@
 </script>
 
 <script>
-  const STORAGE_KEY = 'cubc_schedule_state_v6';
+  const STORAGE_KEY = 'cubc_schedule_state_v8';
   const MS_PER_DAY = 86400000;
-  const HEADER_STATIC_COLS = 6; // #, Task, Owner, Start, End, Delete
+  const HEADER_STATIC_COLS = 6;
   let savedState = null;
   try {
     savedState = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -1127,7 +1132,6 @@
       }
     }
 
-    // Calculate column width based on Fit Mode vs Scroll Mode
     const wrapper = document.getElementById('tableWrapper');
     const wrapperWidth = wrapper ? wrapper.clientWidth : 1060;
     const fixedColsWidth = 32 + 220 + 80 + 104 + 104 + 34; // 574px
@@ -1173,7 +1177,7 @@
       const tr = document.createElement('tr');
       const isClient = task.owner === 'Client';
       const ownerClass = isClient ? 'owner-client' : 'owner-smcd';
-      const durText = task.duration || calcDurationText(task.start, task.end);
+      const durText = (task.duration && task.duration.trim()) ? task.duration.trim() : calcDurationText(task.start, task.end);
 
       let leftPct = 0;
       let widthPct = 0;
@@ -1185,9 +1189,6 @@
         leftPct = (startOffsetDays / totalDays) * 100;
         widthPct = (durationDays / totalDays) * 100;
       }
-
-      const barPixelWidth = (widthPct / 100) * totalTimelineWidthPx;
-      const isNarrowBar = barPixelWidth < 54;
 
       let bgStyle = `width: ${totalTimelineWidthPx}px; min-width: ${totalTimelineWidthPx}px; background-size: ${colWidthPx}px 100%; background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px);`;
 
@@ -1204,10 +1205,9 @@
         <td class="sticky-col-5"><input type="date" value="${task.end}" onchange="updateTask(${idx}, 'end', this.value)"></td>
         <td colspan="${columns.length}" class="gantt-cell" style="${bgStyle}">
           <div class="gantt-timeline-container">
-            <div class="gantt-bar-wrap ${ownerClass} ${isNarrowBar ? 'narrow-bar' : ''}" style="left: ${Math.max(0, leftPct)}%; width: ${Math.max(0.5, widthPct)}%;">
-              <div class="gantt-bar ${ownerClass}" title="${task.name} (${task.start} to ${task.end} • ${durText})">
-                <span class="gantt-bar-label" contenteditable="true" onblur="updateTask(${idx}, 'duration', this.innerText)">${durText}</span>
-              </div>
+            <div class="gantt-bar-wrap ${ownerClass}" style="left: ${Math.max(0, leftPct)}%; width: ${Math.max(0.5, widthPct)}%;">
+              <span class="gantt-bar-label" contenteditable="true" onblur="updateTask(${idx}, 'duration', this.innerText)">${durText}</span>
+              <div class="gantt-bar ${ownerClass}" title="${task.name} (${task.start} to ${task.end} • ${durText})"></div>
             </div>
           </div>
         </td>
