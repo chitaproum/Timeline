@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUBC Architect and ID Design - Milestones & Gantt Chart</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #3b82f6;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --smcd-color: #2563eb;
+    --client-color: #f59e0b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 24px;
+  }
+
+  .toolbar {
+    max-width: 1200px;
+    margin: 0 auto 20px auto;
+    background: var(--card-bg);
+    padding: 14px 20px;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .toolbar-info {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  button:hover {
+    background: #f1f5f9;
+  }
+
+  button.btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  button.btn-primary:hover {
+    background: #1e40af;
+  }
+
+  button.btn-download {
+    background: #eff6ff;
+    color: var(--primary);
+    border-color: #bfdbfe;
+  }
+
+  button.btn-download:hover {
+    background: #dbeafe;
+  }
+
+  button.btn-add {
+    background: #ecfdf5;
+    color: #065f46;
+    border-color: #a7f3d0;
+  }
+
+  button.btn-add:hover {
+    background: #d1fae5;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    padding: 36px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+  }
+
+  header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 16px;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  header h1 {
+    font-size: 1.75rem;
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  header .subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .meta-badge {
+    background: #eff6ff;
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid #bfdbfe;
+  }
+
+  [contenteditable="true"]:hover {
+    outline: 1px dashed #94a3b8;
+    background-color: rgba(241, 245, 249, 0.5);
+    border-radius: 3px;
+  }
+
+  [contenteditable="true"]:focus {
+    outline: 2px solid var(--primary-light);
+    background-color: #fff;
+    border-radius: 3px;
+  }
+
+  section {
+    margin-bottom: 32px;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+    color: var(--text);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Milestones Grid */
+  .milestones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .milestone-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 14px 16px;
+    position: relative;
+  }
+
+  .milestone-card .m-date {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--primary-light);
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+  }
+
+  .milestone-card .m-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .milestone-card .m-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  /* View Switcher & Legend */
+  .gantt-controls {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .view-switcher {
+    display: inline-flex;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+  }
+
+  .view-btn {
+    padding: 5px 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .view-btn:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .view-btn.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  .legend {
+    display: flex;
+    gap: 16px;
+    font-size: 0.85rem;
+    align-items: center;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .swatch-smcd { background: var(--smcd-color); }
+  .swatch-client { background: var(--client-color); }
+
+  /* Gantt & Schedule Table */
+  .table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    position: relative;
+  }
+
+  table {
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  th, td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+
+  th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  /* Sticky left columns for horizontal scrolling in Week & Day views */
+  .sticky-col-1 {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: inherit;
+    width: 36px;
+    min-width: 36px;
+    max-width: 36px;
+  }
+
+  .sticky-col-2 {
+    position: sticky;
+    left: 36px;
+    z-index: 3;
+    background: inherit;
+    width: 240px;
+    min-width: 240px;
+    max-width: 240px;
+  }
+
+  .sticky-col-3 {
+    position: sticky;
+    left: 276px;
+    z-index: 3;
+    background: inherit;
+    width: 88px;
+    min-width: 88px;
+    max-width: 88px;
+  }
+
+  .sticky-col-4 {
+    position: sticky;
+    left: 364px;
+    z-index: 3;
+    background: inherit;
+    width: 112px;
+    min-width: 112px;
+    max-width: 112px;
+  }
+
+  .sticky-col-5 {
+    position: sticky;
+    left: 476px;
+    z-index: 3;
+    background: inherit;
+    width: 112px;
+    min-width: 112px;
+    max-width: 112px;
+    box-shadow: 2px 0 5px -2px rgba(0, 0, 0, 0.08);
+  }
+
+  thead th[class*="sticky-col-"] {
+    background: #f1f5f9;
+    z-index: 4;
+  }
+
+  tbody tr {
+    background: #ffffff;
+  }
+
+  tbody td[class*="sticky-col-"] {
+    background: #ffffff;
+  }
+
+  th.time-col {
+    text-align: center;
+    border-left: 1px solid var(--border);
+    font-size: 0.75rem;
+    padding: 6px 4px;
+  }
+
+  th.time-col .sub-label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  th.time-col.weekend-col {
+    background: #e2e8f0;
+    color: var(--text-muted);
+  }
+
+  td.gantt-cell {
+    padding: 0;
+    border-left: 1px solid #f1f5f9;
+    position: relative;
+    height: 38px;
+  }
+
+  .gantt-timeline-container {
+    position: relative;
+    height: 22px;
+    width: 100%;
+  }
+
+  .gantt-bar {
+    position: absolute;
+    height: 18px;
+    top: 2px;
+    border-radius: 4px;
+    min-width: 4px;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+
+  .gantt-bar.owner-smcd {
+    background: var(--smcd-color);
+  }
+
+  .gantt-bar.owner-client {
+    background: var(--client-color);
+  }
+
+  .owner-select {
+    padding: 3px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .owner-select.owner-smcd {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+  }
+
+  .owner-select.owner-client {
+    background: #fffbeb;
+    color: #b45309;
+    border-color: #fde68a;
+  }
+
+  input[type="date"] {
+    border: 1px solid transparent;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.8rem;
+    color: var(--text);
+    padding: 2px 2px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 104px;
+  }
+
+  input[type="date"]:hover, input[type="date"]:focus {
+    border-color: var(--primary-light);
+    background: #fff;
+    outline: none;
+  }
+
+  .btn-del {
+    background: none;
+    border: none;
+    color: #ef4444;
+    padding: 4px 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    opacity: 0.6;
+  }
+
+  .btn-del:hover {
+    opacity: 1;
+    background: #fee2e2;
+  }
+
+  .notes-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.9rem;
+  }
+
+  .notes-box ul {
+    margin-left: 20px;
+    margin-top: 8px;
+  }
+
+  .notes-box li {
+    margin-bottom: 6px;
+  }
+
+  /* Print / Export PDF Styles */
+  @media print {
+    @page {
+      size: A4 landscape;
+      margin: 12mm;
+    }
+
+    body {
+      background: #fff !important;
+      padding: 0 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .no-print {
+      display: none !important;
+    }
+
+    .container {
+      box-shadow: none !important;
+      border: none !important;
+      padding: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+
+    .table-wrapper {
+      overflow: visible !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+
+    table {
+      min-width: 100% !important;
+      font-size: 0.78rem !important;
+    }
+
+    [class*="sticky-col-"] {
+      position: static !important;
+      box-shadow: none !important;
+    }
+
+    input[type="date"] {
+      border: none !important;
+      padding: 0 !important;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      display: none !important;
+      -webkit-appearance: none;
+    }
+
+    select.owner-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none !important;
+      padding: 2px 6px !important;
+    }
+
+    .milestone-card, .notes-box {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <div class="toolbar-info">
+    <span>✏️ <strong>Interactive Mode:</strong> Edit text, dates, or owners directly. Switch between Day, Week, or Month views.</span>
+  </div>
+  <div class="toolbar-actions">
+    <button class="btn-add" onclick="addTaskRow()">+ Add Task</button>
+    <button onclick="resetData()">↺ Reset Default</button>
+    <button class="btn-download" onclick="downloadUpdatedHTML()">💾 Download Updated HTML</button>
+    <button class="btn-primary" onclick="window.print()">🖨️ Export / Save as PDF</button>
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <div>
+      <h1 contenteditable="true" id="docTitle" oninput="saveHeaderMeta()">CUBC Architect and ID Design</h1>
+      <div class="subtitle" contenteditable="true" id="docSubtitle" oninput="saveHeaderMeta()">Project Milestones & Master Schedule (Dec 2026 – Aug 2027)</div>
+    </div>
+    <div class="meta-badge" contenteditable="true" id="docStatus" oninput="saveHeaderMeta()">Status: Updated Baseline</div>
+  </header>
+
+  <section>
+    <h2>
+      <span contenteditable="true" id="milestonesHeading" oninput="saveHeaderMeta()">Key Project Milestones</span>
+      <button class="btn-add no-print" style="font-size: 0.78rem; padding: 4px 10px;" onclick="addMilestone()">+ Add Milestone</button>
+    </h2>
+    <div class="milestones-grid" id="milestonesGrid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <section>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+      <h2 style="margin-bottom: 0;" contenteditable="true" id="ganttHeading" oninput="saveHeaderMeta()">Master Timeline & Gantt Chart</h2>
+      <div class="gantt-controls">
+        <div class="view-switcher no-print" role="group" aria-label="Timeline View Mode">
+          <button class="view-btn" id="btnViewDay" onclick="setViewMode('day')">Day</button>
+          <button class="view-btn" id="btnViewWeek" onclick="setViewMode('week')">Week</button>
+          <button class="view-btn active" id="btnViewMonth" onclick="setViewMode('month')">Month</button>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch swatch-smcd"></span> <span>SMCD Execution</span></div>
+          <div class="legend-item"><span class="swatch swatch-client"></span> <span>Client Review</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table id="ganttTable">
+        <thead>
+          <tr id="tableHeaderRow">
+            <th class="sticky-col-1" style="text-align: center;">#</th>
+            <th class="sticky-col-2">Phase / Task Description</th>
+            <th class="sticky-col-3">Owner</th>
+            <th class="sticky-col-4">Start Date</th>
+            <th class="sticky-col-5">End Date</th>
+            <!-- Dynamic Time Columns injected here -->
+            <th class="no-print" style="width: 36px; min-width: 36px;"></th>
+          </tr>
+        </thead>
+        <tbody id="ganttBody">
+          <!-- Rows populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="notes-box">
+      <strong contenteditable="true" id="notesHeading" oninput="saveHeaderMeta()">Schedule Notes & Key Updates:</strong>
+      <ul contenteditable="true" id="notesList" oninput="saveHeaderMeta()">
+        <li><strong>Continuous Workflow:</strong> Task 8 (ID Design 100%) starts immediately on February 22, 2027, following the 75% Client Review completion on February 19, 2027.</li>
+        <li><strong>Accelerated Delivery:</strong> ID Design 100% completes on March 12, 2027, pulling final ID Shop Drawing completion forward to August 20, 2027.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script id="appDataScript">
+  // EMBEDDED_DEFAULT_DATA_START
+  const defaultMeta = {
+    docTitle: "CUBC Architect and ID Design",
+    docSubtitle: "Project Milestones & Master Schedule (Dec 2026 – Aug 2027)",
+    docStatus: "Status: Updated Baseline",
+    milestonesHeading: "Key Project Milestones",
+    ganttHeading: "Master Timeline & Gantt Chart",
+    notesHeading: "Schedule Notes & Key Updates:",
+    notesListHTML: `<li><strong>Continuous Workflow:</strong> Task 8 (ID Design 100%) starts immediately on February 22, 2027, following the 75% Client Review completion on February 19, 2027.</li><li><strong>Accelerated Delivery:</strong> ID Design 100% completes on March 12, 2027, pulling final ID Shop Drawing completion forward to August 20, 2027.</li>`
+  };
+
+  const defaultMilestones = [
+    { date: "Jan 15, 2027", title: "Architectural Layout Finalization", desc: "Completion of 3 revision rounds and 2 client reviews" },
+    { date: "Feb 12, 2027", title: "ID Design 75% Submission", desc: "Client review concludes Feb 19, 2027" },
+    { date: "Mar 12, 2027", title: "ID Design 100% Submission", desc: "Client review concludes Mar 19, 2027" },
+    { date: "Aug 20, 2027", title: "ID Shop Drawing Completion", desc: "Final approved shop drawings delivered" }
+  ];
+
+  const defaultTasks = [
+    { name: "Revise Architect Layout as per Client latest comment", owner: "SMCD", start: "2026-12-14", end: "2026-12-18" },
+    { name: "Client Review (1st Review/Comment)", owner: "Client", start: "2026-12-21", end: "2026-12-25" },
+    { name: "Revise Architect Layout as per Client 1st comment", owner: "SMCD", start: "2026-12-28", end: "2027-01-04" },
+    { name: "Client Review (2nd Review/Comment)", owner: "Client", start: "2027-01-04", end: "2027-01-08" },
+    { name: "Revise Architect Layout as per Client 2nd comment", owner: "SMCD", start: "2027-01-11", end: "2027-01-15" },
+    { name: "Start from ID Design 75%", owner: "SMCD", start: "2027-01-15", end: "2027-02-12" },
+    { name: "Client Review (ID Design 75%)", owner: "Client", start: "2027-02-15", end: "2027-02-19" },
+    { name: "ID Design 100%", owner: "SMCD", start: "2027-02-22", end: "2027-03-12" },
+    { name: "Client Review (ID Design 100%)", owner: "Client", start: "2027-03-15", end: "2027-03-19" },
+    { name: "ID Shop Drawing", owner: "SMCD", start: "2027-03-22", end: "2027-08-20" }
+  ];
+
+  const defaultViewMode = "month";
+  // EMBEDDED_DEFAULT_DATA_END
+</script>
+
+<script>
+  const STORAGE_KEY = 'cubc_schedule_state_v3';
+  const MS_PER_DAY = 86400000;
+  let savedState = null;
+  try {
+    savedState = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  } catch (e) {}
+
+  let meta = (savedState && savedState.meta) ? savedState.meta : JSON.parse(JSON.stringify(defaultMeta));
+  let milestones = (savedState && savedState.milestones) ? savedState.milestones : JSON.parse(JSON.stringify(defaultMilestones));
+  let tasks = (savedState && savedState.tasks) ? savedState.tasks : JSON.parse(JSON.stringify(defaultTasks));
+  let viewMode = (savedState && savedState.viewMode) ? savedState.viewMode : (typeof defaultViewMode !== 'undefined' ? defaultViewMode : 'month');
+
+  function parseLocalDate(str) {
+    if (!str) return null;
+    const parts = str.split('-');
+    if (parts.length !== 3) return null;
+    return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ meta, milestones, tasks, viewMode }));
+  }
+
+  function setViewMode(mode) {
+    viewMode = mode;
+    saveState();
+    updateViewButtons();
+    renderGantt();
+  }
+
+  function updateViewButtons() {
+    document.getElementById('btnViewDay').classList.toggle('active', viewMode === 'day');
+    document.getElementById('btnViewWeek').classList.toggle('active', viewMode === 'week');
+    document.getElementById('btnViewMonth').classList.toggle('active', viewMode === 'month');
+  }
+
+  function applyMeta() {
+    document.getElementById('docTitle').innerText = meta.docTitle;
+    document.getElementById('docSubtitle').innerText = meta.docSubtitle;
+    document.getElementById('docStatus').innerText = meta.docStatus;
+    document.getElementById('milestonesHeading').innerText = meta.milestonesHeading;
+    document.getElementById('ganttHeading').innerText = meta.ganttHeading;
+    document.getElementById('notesHeading').innerText = meta.notesHeading;
+    document.getElementById('notesList').innerHTML = meta.notesListHTML;
+  }
+
+  function saveHeaderMeta() {
+    meta.docTitle = document.getElementById('docTitle').innerText;
+    meta.docSubtitle = document.getElementById('docSubtitle').innerText;
+    meta.docStatus = document.getElementById('docStatus').innerText;
+    meta.milestonesHeading = document.getElementById('milestonesHeading').innerText;
+    meta.ganttHeading = document.getElementById('ganttHeading').innerText;
+    meta.notesHeading = document.getElementById('notesHeading').innerText;
+    meta.notesListHTML = document.getElementById('notesList').innerHTML;
+    saveState();
+  }
+
+  function renderMilestones() {
+    const grid = document.getElementById('milestonesGrid');
+    grid.innerHTML = '';
+    milestones.forEach((m, idx) => {
+      const card = document.createElement('div');
+      card.className = 'milestone-card';
+      card.innerHTML = `
+        <button class="btn-del no-print" style="position:absolute; top:8px; right:8px; font-size:0.85rem;" title="Remove Milestone" onclick="deleteMilestone(${idx})">✕</button>
+        <div class="m-date" contenteditable="true" onblur="updateMilestone(${idx}, 'date', this.innerText)">${m.date}</div>
+        <div class="m-title" contenteditable="true" onblur="updateMilestone(${idx}, 'title', this.innerText)">${m.title}</div>
+        <div class="m-desc" contenteditable="true" onblur="updateMilestone(${idx}, 'desc', this.innerText)">${m.desc}</div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function updateMilestone(idx, field, val) {
+    milestones[idx][field] = val.trim();
+    saveState();
+  }
+
+  function addMilestone() {
+    milestones.push({ date: "TBD 2027", title: "New Milestone", desc: "Click to edit milestone details" });
+    saveState();
+    renderMilestones();
+  }
+
+  function deleteMilestone(idx) {
+    milestones.splice(idx, 1);
+    saveState();
+    renderMilestones();
+  }
+
+  function getTimelineColumns() {
+    let minDate = new Date(2026, 11, 14);
+    let maxDate = new Date(2027, 7, 20);
+
+    tasks.forEach(t => {
+      const s = parseLocalDate(t.start);
+      const e = parseLocalDate(t.end);
+      if (s && !isNaN(s) && s < minDate) minDate = new Date(s.getTime());
+      if (e && !isNaN(e) && e > maxDate) maxDate = new Date(e.getTime());
+    });
+
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const columns = [];
+    let rangeStart, rangeEnd, colWidthPx;
+
+    if (viewMode === 'day') {
+      colWidthPx = 36;
+      rangeStart = new Date(minDate.getFullYear(), minDate.getMonth(), minDate.getDate() - 2);
+      rangeEnd = new Date(maxDate.getFullYear(), maxDate.getMonth(), maxDate.getDate() + 3);
+      let curr = new Date(rangeStart.getTime());
+      while (curr <= rangeEnd) {
+        const isWeekend = (curr.getDay() === 0 || curr.getDay() === 6);
+        columns.push({
+          label: `${curr.getDate()} ${monthNames[curr.getMonth()]}`,
+          subLabel: dayNames[curr.getDay()],
+          isWeekend
+        });
+        curr = new Date(curr.getFullYear(), curr.getMonth(), curr.getDate() + 1);
+      }
+    } else if (viewMode === 'week') {
+      colWidthPx = 68;
+      // Align rangeStart to Monday of minDate's week
+      const dayOfWeek = minDate.getDay();
+      const diffToMon = (dayOfWeek === 0 ? -6 : 1 - dayOfWeek);
+      rangeStart = new Date(minDate.getFullYear(), minDate.getMonth(), minDate.getDate() + diffToMon);
+
+      // Align rangeEnd to Sunday of maxDate's week
+      const endDayOfWeek = maxDate.getDay();
+      const diffToSun = (endDayOfWeek === 0 ? 0 : 7 - endDayOfWeek);
+      rangeEnd = new Date(maxDate.getFullYear(), maxDate.getMonth(), maxDate.getDate() + diffToSun);
+
+      let curr = new Date(rangeStart.getTime());
+      let weekNum = 1;
+      while (curr <= rangeEnd) {
+        columns.push({
+          label: `W${weekNum}`,
+          subLabel: `${curr.getDate()} ${monthNames[curr.getMonth()]}`,
+          isWeekend: false
+        });
+        curr = new Date(curr.getFullYear(), curr.getMonth(), curr.getDate() + 7);
+        weekNum++;
+      }
+    } else {
+      // Month view (default)
+      colWidthPx = 64;
+      rangeStart = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
+      rangeEnd = new Date(maxDate.getFullYear(), maxDate.getMonth() + 1, 0);
+
+      let curr = new Date(rangeStart.getFullYear(), rangeStart.getMonth(), 1);
+      const endLimit = new Date(rangeEnd.getFullYear(), rangeEnd.getMonth(), 1);
+      while (curr <= endLimit) {
+        columns.push({
+          label: `${monthNames[curr.getMonth()]} '${String(curr.getFullYear()).slice(-2)}`,
+          subLabel: '',
+          isWeekend: false
+        });
+        curr.setMonth(curr.getMonth() + 1);
+      }
+    }
+
+    return { columns, rangeStart, rangeEnd, colWidthPx };
+  }
+
+  function renderGantt() {
+    const { columns, rangeStart, rangeEnd, colWidthPx } = getTimelineColumns();
+    const totalDays = Math.round((rangeEnd.getTime() - rangeStart.getTime()) / MS_PER_DAY) + 1;
+    const totalTimelineWidthPx = columns.length * colWidthPx;
+
+    // Render Header Time Columns
+    const headerRow = document.getElementById('tableHeaderRow');
+    while (headerRow.children.length > 6) {
+      headerRow.removeChild(headerRow.children[5]);
+    }
+    const delHeader = headerRow.lastElementChild;
+
+    columns.forEach(col => {
+      const th = document.createElement('th');
+      th.className = 'time-col' + (col.isWeekend ? ' weekend-col' : '');
+      th.style.width = `${colWidthPx}px`;
+      th.style.minWidth = `${colWidthPx}px`;
+      th.innerHTML = col.subLabel
+        ? `${col.label}<span class="sub-label">${col.subLabel}</span>`
+        : col.label;
+      headerRow.insertBefore(th, delHeader);
+    });
+
+    // Render Rows
+    const tbody = document.getElementById('ganttBody');
+    tbody.innerHTML = '';
+
+    tasks.forEach((task, idx) => {
+      const tr = document.createElement('tr');
+      const ownerClass = task.owner === 'Client' ? 'owner-client' : 'owner-smcd';
+
+      let leftPct = 0;
+      let widthPct = 0;
+      const s = parseLocalDate(task.start);
+      const e = parseLocalDate(task.end);
+      if (s && e && !isNaN(s) && !isNaN(e) && e >= s) {
+        const startOffsetDays = Math.round((s.getTime() - rangeStart.getTime()) / MS_PER_DAY);
+        const durationDays = Math.round((e.getTime() - s.getTime()) / MS_PER_DAY) + 1;
+        leftPct = (startOffsetDays / totalDays) * 100;
+        widthPct = (durationDays / totalDays) * 100;
+      }
+
+      // Build background grid lines matching column width
+      let bgStyle = `width: ${totalTimelineWidthPx}px; min-width: ${totalTimelineWidthPx}px; background-size: ${colWidthPx}px 100%; background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px);`;
+
+      tr.innerHTML = `
+        <td class="sticky-col-1" style="text-align: center; font-weight: 600; color: var(--text-muted);">${idx + 1}</td>
+        <td class="sticky-col-2" contenteditable="true" onblur="updateTask(${idx}, 'name', this.innerText)" style="font-weight: 500; ${task.owner === 'Client' ? 'color: #b45309;' : ''}">${task.name}</td>
+        <td class="sticky-col-3">
+          <select class="owner-select ${ownerClass}" onchange="updateTask(${idx}, 'owner', this.value)">
+            <option value="SMCD" ${task.owner === 'SMCD' ? 'selected' : ''}>SMCD</option>
+            <option value="Client" ${task.owner === 'Client' ? 'selected' : ''}>Client</option>
+          </select>
+        </td>
+        <td class="sticky-col-4"><input type="date" value="${task.start}" onchange="updateTask(${idx}, 'start', this.value)"></td>
+        <td class="sticky-col-5"><input type="date" value="${task.end}" onchange="updateTask(${idx}, 'end', this.value)"></td>
+        <td colspan="${columns.length}" class="gantt-cell" style="${bgStyle}">
+          <div class="gantt-timeline-container">
+            <div class="gantt-bar ${ownerClass}" style="left: ${Math.max(0, leftPct)}%; width: ${Math.max(0.4, widthPct)}%;" title="${task.name} (${task.start} to ${task.end})"></div>
+          </div>
+        </td>
+        <td class="no-print" style="text-align: center; width: 36px; min-width: 36px;">
+          <button class="btn-del" title="Delete Row" onclick="deleteTaskRow(${idx})">✕</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function updateTask(idx, field, val) {
+    tasks[idx][field] = val.trim();
+    saveState();
+    renderGantt();
+  }
+
+  function addTaskRow() {
+    const lastTask = tasks[tasks.length - 1];
+    const defaultStart = lastTask ? lastTask.end : "2027-08-20";
+    tasks.push({
+      name: "New Project Task",
+      owner: "SMCD",
+      start: defaultStart,
+      end: defaultStart
+    });
+    saveState();
+    renderGantt();
+  }
+
+  function deleteTaskRow(idx) {
+    tasks.splice(idx, 1);
+    saveState();
+    renderGantt();
+  }
+
+  function resetData() {
+    if (confirm("Reset all milestones, notes, and tasks back to the embedded defaults?")) {
+      meta = JSON.parse(JSON.stringify(defaultMeta));
+      milestones = JSON.parse(JSON.stringify(defaultMilestones));
+      tasks = JSON.parse(JSON.stringify(defaultTasks));
+      viewMode = typeof defaultViewMode !== 'undefined' ? defaultViewMode : 'month';
+      localStorage.removeItem(STORAGE_KEY);
+      applyMeta();
+      updateViewButtons();
+      renderMilestones();
+      renderGantt();
+    }
+  }
+
+  function downloadUpdatedHTML() {
+    saveHeaderMeta();
+    const docClone = document.documentElement.cloneNode(true);
+
+    const clonedGrid = docClone.querySelector('#milestonesGrid');
+    if (clonedGrid) clonedGrid.innerHTML = '';
+
+    const clonedBody = docClone.querySelector('#ganttBody');
+    if (clonedBody) clonedBody.innerHTML = '';
+
+    const clonedHeaderRow = docClone.querySelector('#tableHeaderRow');
+    if (clonedHeaderRow) {
+      while (clonedHeaderRow.children.length > 6) {
+        clonedHeaderRow.removeChild(clonedHeaderRow.children[5]);
+      }
+    }
+
+    const dataScript = docClone.querySelector('#appDataScript');
+    if (dataScript) {
+      dataScript.textContent = `
+  // EMBEDDED_DEFAULT_DATA_START
+  const defaultMeta = ${JSON.stringify(meta, null, 2)};
+
+  const defaultMilestones = ${JSON.stringify(milestones, null, 2)};
+
+  const defaultTasks = ${JSON.stringify(tasks, null, 2)};
+
+  const defaultViewMode = ${JSON.stringify(viewMode)};
+  // EMBEDDED_DEFAULT_DATA_END
+`;
+    }
+
+    const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+    const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // Initial Render
+  applyMeta();
+  updateViewButtons();
+  renderMilestones();
+  renderGantt();
+</script>
+
+</body>
+</html>
